@@ -1,6 +1,7 @@
 # 461-Program-2-Genetic-Algorithms
 
-## 1. Initialize Population
+## main
+1. Initialize Population
 
 Randomly generate 250 schedules.
 Each schedule is a chromosome containing 11 genes (activities).
@@ -45,3 +46,17 @@ fitness_history.csv – Fitness statistics and mutation rate changes for each ge
 fitness_plot.png – Best, Average, and Worst Fitness over generations.
 mutation_rate_plot.png – Adaptive mutation rate changes over generations.
 
+
+## Graphical User Interface
+
+A Tkinter-based graphical user interface is provided in `gui.py`. Run it with:
+
+The GUI allows the user to set the population size, random seed, and output folder before running the genetic algorithm. After the run is complete, it displays:
+
+- Best, average, and worst fitness over all generations
+- Adaptive mutation-rate changes
+- Final-generation fitness statistics
+- The final best schedule, including activity, room, time, and facilitator
+- The current run status
+
+The GUI uses the genetic algorithm implemented in `main.py` and automatically saves the four output files to the selected output folder. 
