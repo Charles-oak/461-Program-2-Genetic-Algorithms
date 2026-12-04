@@ -10,7 +10,11 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-import main as ga
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+import main as ga  # noqa: E402
 
 
 class ScheduleApp(tk.Tk):
@@ -28,7 +32,7 @@ class ScheduleApp(tk.Tk):
         self.running = False
         self.population = tk.StringVar(value='250')
         self.seed = tk.StringVar(value='461')
-        self.output_path = tk.StringVar(value=str(Path(__file__).parent / 'output'))
+        self.output_path = tk.StringVar(value=str(PROJECT_ROOT / 'output'))
         self.status = tk.StringVar(value='Ready — press Run Genetic Algorithm')
         self.best = tk.StringVar(value='—')
         self.average = tk.StringVar(value='—')
@@ -127,7 +131,7 @@ class ScheduleApp(tk.Tk):
         self.bar.pack(fill='x', pady=(8, 0))
 
     def _browse(self):
-        selected = filedialog.askdirectory(initialdir=str(Path(__file__).parent))
+        selected = filedialog.askdirectory(initialdir=str(PROJECT_ROOT))
         if selected:
             self.output_path.set(selected)
 
