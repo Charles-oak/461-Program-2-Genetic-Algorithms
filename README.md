@@ -1,5 +1,5 @@
 # 461-Program-2-Genetic-Algorithms
-
+Group submission by Zihao Wang and Mitchell.
 ## main
 1. Initialize Population
 
